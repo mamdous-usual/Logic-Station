@@ -1,6 +1,6 @@
 # Logic Station
 
-A dark-themed digital logic workbench in plain HTML, CSS and JavaScript. No runtime dependencies, no build step, no server code.
+A digital logic workbench
 
 ## Features
 
