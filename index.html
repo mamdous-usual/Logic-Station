@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1218">
+  <meta name="description" content="Build and explore digital logic circuits in your browser.">
+  <title>Logic Station</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230c1218'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23b7f34a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="led" aria-hidden="true"></span><h1>Logic Station</h1><p>A digital logic workbench</p></div>
+    <div class="toolbar" role="toolbar" aria-label="Circuit actions">
+      <button id="undo" title="Ctrl+Z">Undo</button>
+      <button id="redo" title="Ctrl+Y">Redo</button>
+      <button id="delete" title="Delete key">Delete</button>
+      <button id="reset">Reset inputs</button>
+      <button id="clear">Clear circuit</button>
+      <button id="trace" aria-pressed="false">Signal path</button>
+      <select id="examples" aria-label="Load an example circuit"><option value="">Load example…</option></select>
+      <button id="import">Import</button>
+      <button id="export">Export</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <nav id="parts" aria-label="Add a component"></nav>
+
+  <main>
+    <section class="stage" aria-label="Circuit canvas">
+      <svg id="board" aria-label="Circuit. Tab to reach parts, arrow keys move them, Delete removes them."></svg>
+      <p id="empty" class="empty" hidden>The bench is empty.<br>Add a switch, a gate and a lamp from the parts bar, or load an example.</p>
+      <div id="clock-controls" class="float left" hidden><button id="tick">Tick</button><button id="run" aria-pressed="false">Run</button></div>
+      <div class="float right">
+        <button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit</button><button id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <aside>
+      <section id="io" class="panel"></section>
+      <section id="issues" class="panel" aria-live="polite"></section>
+      <section id="inspector" class="panel"></section>
+      <section id="table" class="panel"></section>
+    </aside>
+  </main>
+
+  <section class="learn" aria-labelledby="learn-title">
+    <h2 id="learn-title">Reference</h2>
+    <div class="cards">
+      <details open><summary>Using the bench</summary>
+        <p>Add parts from the parts bar. Drag a part to move it. Drag from one pin to another, or click one pin and then the other, to wire them. Click a switch's slider to flip it. Drag empty space to pan; scroll or pinch to zoom.</p>
+        <p>Keyboard: <kbd>Tab</kbd> to a part, <kbd>Enter</kbd> selects it (again flips a switch), arrows move it, <kbd>Delete</kbd> removes it, <kbd>Esc</kbd> cancels. Wire parts with the "comes from" menus in the Selection panel.</p>
+      </details>
+      <details open><summary>Reading the signals</summary>
+        <p><span class="chip v1">1</span> bright solid wire. <span class="chip v0">0</span> dim solid wire. <span class="chip v?">?</span> orange dashed wire: the value cannot be known, because an input is missing, there is a feedback loop, or memory is undefined.</p>
+        <p>A gate still shows an answer when its known inputs decide it: AND with a 0 is 0 whatever the other input is.</p>
+      </details>
+      <details><summary>The gates</summary>
+        <dl>
+          <dt>AND</dt><dd>1 only if both inputs are 1.</dd><dt>OR</dt><dd>1 if either input is 1.</dd>
+          <dt>NOT</dt><dd>Inverts.</dd><dt>XOR</dt><dd>1 if the inputs differ.</dd>
+          <dt>NAND / NOR / XNOR</dt><dd>AND / OR / XOR followed by NOT. A small circle on a symbol means "inverted".</dd>
+        </dl>
+        <p>Select a gate on the bench to see its truth table with the live row highlighted.</p>
+      </details>
+      <details><summary>Combinational vs sequential</summary>
+        <p><strong>Combinational</strong> logic depends only on the inputs right now. Adders and selectors are examples, and a truth table describes them completely.</p>
+        <p><strong>Sequential</strong> logic also depends on what happened before. It needs memory, such as a latch or flip-flop. An SR latch reacts to its inputs at any time; a D flip-flop changes only on a rising clock edge. Here stored bits start at 0.</p>
+      </details>
+      <details><summary>Glossary</summary>
+        <dl>
+          <dt>Bit</dt><dd>A single 0 or 1.</dd><dt>Gate</dt><dd>A component that computes one bit from its inputs.</dd>
+          <dt>Input / output</dt><dd>Where a signal enters / leaves a part or circuit.</dd>
+          <dt>Boolean logic</dt><dd>Algebra of true and false. Here · is AND, + is OR, ⊕ is XOR, ¬ is NOT.</dd>
+          <dt>Truth table</dt><dd>Every input combination with its result.</dd>
+          <dt>Clock</dt><dd>A signal that alternates to pace memory.</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+  <noscript><p class="empty">Logic Station needs JavaScript.</p></noscript>
+</body>
+</html>

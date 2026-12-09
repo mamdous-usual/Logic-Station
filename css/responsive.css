@@ -1,0 +1,12 @@
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .stage { height: 62vh; min-height: 380px; }
+  aside { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .brand p { display: none; }
+  .toolbar { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding: 3px; }
+  .toolbar > * { flex: 0 0 auto; }
+}
+@media (pointer: coarse) {
+  button, select, input { min-height: 40px; }
+  input, select { font-size: 16px; }
+}
