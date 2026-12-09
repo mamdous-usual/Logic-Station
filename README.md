@@ -1,4 +1,4 @@
-# Logic Station
+# [Logic Station](https://logic-station.vercel.app/)
 
 A digital logic workbench
 
